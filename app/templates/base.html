@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ 'zh' if lang == 'zh' else 'en' }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI News</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AI News</div>
+    <form method="get" action="/region/{{ region }}" class="controls">
+      <label>
+        {{ '地区' if lang=='zh' else 'Region' }}:
+        <select name="region">
+          <option value="cn" {% if region=='cn' %}selected{% endif %}>中国</option>
+          <option value="us" {% if region=='us' %}selected{% endif %}>US</option>
+          <option value="gb" {% if region=='gb' %}selected{% endif %}>UK</option>
+          <option value="jp" {% if region=='jp' %}selected{% endif %}>JP</option>
+          <option value="in" {% if region=='in' %}selected{% endif %}>IN</option>
+          <option value="de" {% if region=='de' %}selected{% endif %}>DE</option>
+          <option value="fr" {% if region=='fr' %}selected{% endif %}>FR</option>
+          <option value="au" {% if region=='au' %}selected{% endif %}>AU</option>
+          <option value="sg" {% if region=='sg' %}selected{% endif %}>SG</option>
+          <option value="ca" {% if region=='ca' %}selected{% endif %}>CA</option>
+          <option value="kr" {% if region=='kr' %}selected{% endif %}>KR</option>
+        </select>
+      </label>
+      <label>
+        {{ '语言' if lang=='zh' else 'Language' }}:
+        <select name="lang">
+          <option value="zh" {% if lang=='zh' %}selected{% endif %}>中文</option>
+          <option value="en" {% if lang=='en' %}selected{% endif %}>English</option>
+        </select>
+      </label>
+      <button type="submit">{{ '切换' if lang=='zh' else 'Switch' }}</button>
+    </form>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <small>© AI News — {{ '当前仅生成中国地区内容' if lang=='zh' else 'Currently generating CN only' }}</small>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="digest">
+    {{ html | safe }}
+  </section>
+  <section class="subscribe">
+    <h3>{{ '订阅邮箱推送' if lang=='zh' else 'Subscribe Email Updates' }}</h3>
+    <form method="post" action="/subscribe">
+      <input type="email" name="email" placeholder="{{ '邮箱地址' if lang=='zh' else 'Email address' }}" required />
+      <select name="region">
+        <option value="cn" {% if region=='cn' %}selected{% endif %}>中国</option>
+        <option value="us" {% if region=='us' %}selected{% endif %}>US</option>
+        <option value="gb" {% if region=='gb' %}selected{% endif %}>UK</option>
+        <option value="jp" {% if region=='jp' %}selected{% endif %}>JP</option>
+        <option value="in" {% if region=='in' %}selected{% endif %}>IN</option>
+        <option value="de" {% if region=='de' %}selected{% endif %}>DE</option>
+        <option value="fr" {% if region=='fr' %}selected{% endif %}>FR</option>
+        <option value="au" {% if region=='au' %}selected{% endif %}>AU</option>
+        <option value="sg" {% if region=='sg' %}selected{% endif %}>SG</option>
+        <option value="ca" {% if region=='ca' %}selected{% endif %}>CA</option>
+        <option value="kr" {% if region=='kr' %}selected{% endif %}>KR</option>
+      </select>
+      <select name="lang">
+        <option value="zh" {% if lang=='zh' %}selected{% endif %}>中文</option>
+        <option value="en" {% if lang=='en' %}selected{% endif %}>English</option>
+      </select>
+      <button type="submit">{{ '订阅' if lang=='zh' else 'Subscribe' }}</button>
+    </form>
+    <p class="note">{{ '不同订阅之间互不影响' if lang=='zh' else 'Subscriptions are independent per region/language' }}</p>
+  </section>
+{% endblock %}
